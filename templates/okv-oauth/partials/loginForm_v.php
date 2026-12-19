@@ -25,7 +25,7 @@ if (!defined('ABSPATH')) {
             foreach ($okv_oauth_classes as $okv_oauth_providerKey => $okv_oauth_OAuthClass) {
         ?> 
         <div class="rd-oauth-link oauth-<?= esc_attr($okv_oauth_providerKey); ?>">
-            <a class="rd-oauth-button <?= esc_attr($okv_oauth_providerKey); ?>" href="<?php echo esc_url($okv_oauth_OAuthClass->getAuthUrl(home_url('rd-oauth?rdoauth=' . $okv_oauth_providerKey))); ?>">
+            <a class="rd-oauth-button <?= esc_attr($okv_oauth_providerKey); ?>" href="<?php echo esc_url(home_url('rd-oauth?rdoauth_subpage=start&rdoauth=' . rawurlencode($okv_oauth_providerKey) . '&rdoauth_flow=login')); ?>">
                 <i class="<?php echo esc_attr($okv_oauth_OAuthClass->getIconClasses()); ?>"></i> <?php esc_html_e('Login', 'okv-oauth'); ?>
             </a>
         </div>

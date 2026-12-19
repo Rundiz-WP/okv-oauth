@@ -31,6 +31,8 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\RewriteRules')) {
          * Select which page and sub-page will be use.
          * 
          * In this method will call to other controllers depends on sub page.
+         * 
+         * @since 1.7.9 Add `start` sub page query.
          */
         public function goToPages()
         {
@@ -40,6 +42,11 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\RewriteRules')) {
                         $Register = new RdOauth\Register();
                         $Register->indexAction();
                         unset($Register);
+                        break;
+                    case 'start':
+                        $Start = new RdOauth\Start();
+                        $Start->indexAction();
+                        unset($Start);
                         break;
                     case 'login':
                     case 'index':// it's login

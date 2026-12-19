@@ -201,14 +201,36 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\HookLoginPage')) {
 
             if (1 === $this->loginMethod || 2 === $this->loginMethod) {
                 // if rundiz oauth settings is using wp+oauth (1) or oauth only (2).
-                $OAuthProviders = new \OKVOauth\App\Libraries\OAuthProviders();
+                global $okv_oauth_options;
+
                 // The nonce verification will be called by WP core. It is no need here.
-                // phpcs:ignore WordPress.Security.NonceVerification.Recommended 
-                $OAuthClass = $OAuthProviders->getClass((isset($_REQUEST['rdoauth']) ? sanitize_text_field(wp_unslash($_REQUEST['rdoauth'])) : ''));
+                // phpcs:disable WordPress.Security.NonceVerification.Recommended 
+                $providerKey = (isset($_REQUEST['rdoauth']) && is_string($_REQUEST['rdoauth']) ? sanitize_text_field(wp_unslash($_REQUEST['rdoauth'])) : '');
+                $action = (isset($_GET['rdoauth_action']) && is_string($_GET['rdoauth_action']) ? sanitize_text_field(wp_unslash($_GET['rdoauth_action'])) : '');
+                // phpcs:enable WordPress.Security.NonceVerification.Recommended 
+
+                if ('start' === $action && '' !== $providerKey && is_array($okv_oauth_options)) {
+                    $OAuthProviders = new \OKVOauth\App\Libraries\OAuthProviders();
+                    $enabledClasses = $OAuthProviders->getClasses($okv_oauth_options);
+                    unset($OAuthProviders);
+                    if (is_array($enabledClasses) && isset($enabledClasses[$providerKey]) && is_object($enabledClasses[$providerKey])) {
+                        $authUrl = $enabledClasses[$providerKey]->getAuthUrl(get_edit_user_link() . '?rdoauth=' . $providerKey);
+                        unset($enabledClasses);
+                        if ('' !== $authUrl) {
+                            \OKVOauth\App\Libraries\OAuthState::redirectToProvider($authUrl);
+                        }
+                    }
+                    unset($enabledClasses);
+                    wp_safe_redirect(get_edit_user_link());
+                    exit;
+                }
+
+                $OAuthProviders = new \OKVOauth\App\Libraries\OAuthProviders();
+                $OAuthClass = $OAuthProviders->getClass($providerKey);
                 if (is_object($OAuthClass)) {
                     $email = $OAuthClass->wpCheckEmailNotExists();
                 }
-                unset($OAuthClass, $OAuthProviders);
+                unset($OAuthClass, $OAuthProviders, $providerKey, $action);
 
                 if (isset($email)) {
                     if (!is_wp_error($email) && is_scalar($email)) {
@@ -241,6 +263,8 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\HookLoginPage')) {
                     wp_safe_redirect(get_edit_user_link());
                     exit;
                 }
+
+                \OKVOauth\App\Libraries\OAuthState::ensureBrowserTokenCookie();
             }
         }// loadProfile
 
@@ -549,6 +573,8 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\HookLoginPage')) {
             $this->init();
 
             if ($this->useOauth) {
+                \OKVOauth\App\Libraries\OAuthState::ensureBrowserTokenCookie();
+
                 // The nonce verification will be called by WP core. It is no need here.
                 // phpcs:ignore WordPress.Security.NonceVerification.Recommended 
                 if (isset($_REQUEST['redirect_to'])) {
@@ -722,6 +748,10 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\HookLoginPage')) {
         public function wpSignupEnqueueScripts()
         {
             $this->init();
+
+            if ($this->useOauth) {
+                \OKVOauth\App\Libraries\OAuthState::ensureBrowserTokenCookie();
+            }
 
             if (!wp_script_is('okv-oauth-font-awesome6', 'registered')) {
                 $StylesAndScripts = new \OKVOauth\App\Libraries\StylesAndScripts();

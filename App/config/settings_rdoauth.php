@@ -284,7 +284,7 @@ return [
                     sprintf(
                         /* translators: %s: The parameters that will be skipped. */
                         __('These parameters will be skipped: %s', 'okv-oauth'),
-                        '<code>client_id</code>, <code>response_type</code>, <code>scope</code>, <code>redirect_uri</code>, <code>access_type</code>, <code>state</code>, <code>prompt</code>'
+                        '<code>client_id</code>, <code>response_type</code>, <code>scope</code>, <code>redirect_uri</code>, <code>access_type</code>, <code>state</code>, <code>prompt</code>, <code>code_challenge</code>, <code>code_challenge_method</code>'
                     ),
                     'id' => 'google_auth_param_other',
                     'input_attributes' => ['autocomplete' => 'off'],
@@ -398,7 +398,7 @@ return [
                     sprintf(
                         /* translators: %s: The parameters that will be skipped. */
                         __('These parameters will be skipped: %s', 'okv-oauth'),
-                        '<code>client_id</code>, <code>response_type</code>, <code>scope</code>, <code>redirect_uri</code>, <code>state</code>, <code>prompt</code>'
+                        '<code>client_id</code>, <code>response_type</code>, <code>scope</code>, <code>redirect_uri</code>, <code>state</code>, <code>prompt</code>, <code>code_challenge</code>, <code>code_challenge_method</code>'
                     ),
                     'id' => 'linenaver_auth_param_other',
                     'input_attributes' => ['autocomplete' => 'off'],

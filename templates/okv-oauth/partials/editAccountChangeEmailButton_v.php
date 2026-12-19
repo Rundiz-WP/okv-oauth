@@ -53,7 +53,7 @@ if (!is_file($okv_oauth_kses_file)) {
             foreach ($okv_oauth_classes as $okv_oauth_providerKey => $okv_oauth_OAuthClass) {
         ?> 
         <div class="rd-oauth-link oauth-<?= esc_attr($okv_oauth_providerKey); ?>">
-            <a class="rd-oauth-button <?= esc_attr($okv_oauth_providerKey); ?>" href="<?php echo esc_url($okv_oauth_OAuthClass->getAuthUrl(get_edit_user_link() . '?rdoauth=' . $okv_oauth_providerKey)); ?>">
+            <a class="rd-oauth-button <?= esc_attr($okv_oauth_providerKey); ?>" href="<?php echo esc_url(add_query_arg(['rdoauth' => $okv_oauth_providerKey, 'rdoauth_action' => 'start'], get_edit_user_link())); ?>">
                 <i class="<?php echo esc_attr($okv_oauth_OAuthClass->getIconClasses()); ?>"></i> <?php esc_html_e('Change email', 'okv-oauth'); ?>
             </a>
         </div>
