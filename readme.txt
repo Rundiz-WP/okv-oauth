@@ -16,12 +16,12 @@ Let users sign in and register on your WordPress site with their **Google** or *
 
 Instead of asking users to manage yet another password or 2FA authenticator key, Rundiz OAuth lets them rely on the account security they already use with Google or LINE. It protects every OAuth flow with single-use, browser-bound `state` tokens and PKCE (`S256`).
 
-**Key features:**
-* **One-click login & registration** via Google and LINE OAuth.
-* **Flexible login modes:** Use WordPress default only, WordPress + OAuth side by side, or **OAuth only** (disables standard login, registration, and password reset).
-* **Custom session duration:** Adjust login expiration for remembered sessions and OAuth-only logins.
-* **Verified email changes:** Users can change their email via OAuth from their profile (and WooCommerce account page).
-* **Built for WordPress:** Supports Multisite, includes a Login Links widget & block, and allows custom result page templates in your theme.
+Key features:
+* One-click login & registration via Google and LINE OAuth.
+* Flexible login modes: Use WordPress default only, WordPress + OAuth side by side, or OAuth only (disables standard login, registration, and password reset).
+* Custom session duration: Adjust login expiration for remembered sessions and OAuth-only logins.
+* Verified email changes: Users can change their email via OAuth from their profile (and WooCommerce account page).
+* Built for WordPress: Supports Multisite, includes a Login Links widget & block, and allows custom result page templates in your theme.
 
 Maintained by <a href="https://rundiz.com" target="author_site">Rundiz.com</a>. Feel free to leave a rating or comment, or <a href="https://rundiz.com/?p=1175" target="donate">donate</a> to support development.
 
