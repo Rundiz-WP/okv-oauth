@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T16:40:49+07:00\n"
+"POT-Creation-Date: 2026-12-19T17:31:44+07:00\n"
 "Project-Id-Version: Rundiz OAuth 1.7.9dev-20261219\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/okv-oauth\n"
 "X-Domain: okv-oauth\n"
@@ -18,7 +18,7 @@ msgstr ""
 #: okv-oauth.php:3
 #: App/Controllers/Admin/Settings.php:60
 #: App/Controllers/Front/RdOauth/Index.php:74
-#: App/Controllers/Front/RdOauth/Register.php:88
+#: App/Controllers/Front/RdOauth/Register.php:98
 #: App/Views/Admin/editOwnProfilePersonalOptions_v.php:23
 #: templates/okv-oauth/index_v.php:19
 msgid "Rundiz OAuth"
@@ -355,7 +355,7 @@ msgid "Your email has been changed."
 msgstr ""
 
 #. translators: %1$s: Open link, %2$s: Close link
-#: App/Controllers/Front/RdOauth/Register.php:95
+#: App/Controllers/Front/RdOauth/Register.php:105
 #, php-format
 msgid "Registration completed. You can now %1$slogin%2$s using selected OAuth provider."
 msgstr ""
@@ -407,14 +407,18 @@ msgid "The original registration process has been disabled, please use OAuth onl
 msgstr ""
 
 #: App/Libraries/ErrorsCollection.php:60
-msgid "Sorry, please try again."
+msgid "User registration is currently not allowed."
 msgstr ""
 
 #: App/Libraries/ErrorsCollection.php:62
-msgid "Unable to register, please contact the administrator."
+msgid "Sorry, please try again."
 msgstr ""
 
 #: App/Libraries/ErrorsCollection.php:64
+msgid "Unable to register, please contact the administrator."
+msgstr ""
+
+#: App/Libraries/ErrorsCollection.php:66
 msgid "Your user account on OAuth provider was not verified, please verify your account before continue."
 msgstr ""
 

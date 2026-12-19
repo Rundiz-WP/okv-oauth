@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: okv-oauth 1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/okv-oauth\n"
-"POT-Creation-Date: 2026-12-19T16:40:49+07:00\n"
-"PO-Revision-Date: 2026-12-19 16:41+0700\n"
+"POT-Creation-Date: 2026-12-19T17:31:44+07:00\n"
+"PO-Revision-Date: 2026-12-19 17:32+0700\n"
 "Last-Translator: Vee W.\n"
 "Language-Team: <>\n"
 "Language: th\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: okv-oauth.php:3 App/Controllers/Admin/Settings.php:60 App/Controllers/Front/RdOauth/Index.php:74
-#: App/Controllers/Front/RdOauth/Register.php:88 App/Views/Admin/editOwnProfilePersonalOptions_v.php:23
+#: App/Controllers/Front/RdOauth/Register.php:98 App/Views/Admin/editOwnProfilePersonalOptions_v.php:23
 #: templates/okv-oauth/index_v.php:19
 msgid "Rundiz OAuth"
 msgstr "Rundiz OAuth"
@@ -348,7 +348,7 @@ msgid "Your email has been changed."
 msgstr "อีเมลของคุณได้เปลี่ยนแปลงแล้ว."
 
 #. translators: %1$s: Open link, %2$s: Close link
-#: App/Controllers/Front/RdOauth/Register.php:95
+#: App/Controllers/Front/RdOauth/Register.php:105
 #, php-format
 msgid "Registration completed. You can now %1$slogin%2$s using selected OAuth provider."
 msgstr "ลงทะเบียนสำเร็จแล้ว. คุณสามารถ %1$sเข้าสู่ระบบ%2$s โดยใช้ผู้ให้บริการ OAuth ที่เลือก."
@@ -404,14 +404,18 @@ msgid "The original registration process has been disabled, please use OAuth onl
 msgstr "ฟอร์มลงทะเบียนแบบดั้งเดิมถูกปิดใช้งาน, โปรดใช้ OAuth เท่านั้น."
 
 #: App/Libraries/ErrorsCollection.php:60
+msgid "User registration is currently not allowed."
+msgstr "ขณะนี้ไม่อนุญาตให้มีการลงทะเบียนผู้ใช้งานใหม่."
+
+#: App/Libraries/ErrorsCollection.php:62
 msgid "Sorry, please try again."
 msgstr "ขออภัย, โปรดลองอีกครั้ง."
 
-#: App/Libraries/ErrorsCollection.php:62
+#: App/Libraries/ErrorsCollection.php:64
 msgid "Unable to register, please contact the administrator."
 msgstr "ไม่สามารถลงทะเบียนสมาชิก, โปรดติดต่อผู้ดูแล."
 
-#: App/Libraries/ErrorsCollection.php:64
+#: App/Libraries/ErrorsCollection.php:66
 msgid ""
 "Your user account on OAuth provider was not verified, please verify your account before continue."
 msgstr "บัญชีผู้ใช้ของคุณบนผู้ให้บริการ OAuth นั้นยังไม่ได้ผ่านการยืนยัน, โปรดยืนยันผู้ใช้ก่อนดำเนินการต่อไป."

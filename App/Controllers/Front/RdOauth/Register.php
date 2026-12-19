@@ -34,19 +34,28 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\RdOauth\\Register')) {
                 exit;
             }
 
-            $OAuthProviders = new \OKVOauth\App\Libraries\OAuthProviders();
-            /* @var $OAuthProvider \OKVOauth\App\Libraries\MyOauth\Interfaces\MyOAuthInterface */
-            $OAuthProvider = $OAuthProviders->getClass((isset($_REQUEST['rdoauth']) ? sanitize_text_field(wp_unslash($_REQUEST['rdoauth'])) : ''));// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            unset($OAuthProviders);
-            if (is_object($OAuthProvider)) {
-                $result = $OAuthProvider->wpRegisterUseOAuth();
-            }
-            unset($OAuthProvider);
+            if (!$RundizOauth->isRegistrationAllowed()) {
+                // if the site does not allow new user registration.
+                $output['form_error_msg'] = \OKVOauth\App\Libraries\ErrorsCollection::getErrorMessage('registrationdisabled');
+            } else {
+                $OAuthProviders = new \OKVOauth\App\Libraries\OAuthProviders();
+                /* @var $OAuthProvider \OKVOauth\App\Libraries\MyOauth\Interfaces\MyOAuthInterface */
+                $OAuthProvider = $OAuthProviders->getClass((isset($_REQUEST['rdoauth']) ? sanitize_text_field(wp_unslash($_REQUEST['rdoauth'])) : ''));// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                unset($OAuthProviders);
+                if (is_object($OAuthProvider)) {
+                    $result = $OAuthProvider->wpRegisterUseOAuth();
+                }
+                unset($OAuthProvider);
+            }// endif;
 
             if (isset($result) && is_wp_error($result)) {
                 $output['form_error_msg'] = $result->get_error_message();
             } elseif (isset($result) && is_array($result) && array_key_exists('email', $result)) {
-                if (is_multisite()) {
+                $errors = $this->validateRegistration($result['email']);
+                if ('' !== $errors->get_error_code()) {
+                    // if there is any error from registration validation hooks.
+                    $output['form_error_msg'] = $errors->get_error_message();
+                } elseif (is_multisite()) {
                     // if multi-site.
                     $random_password = wp_generate_password(20, true, true);
                     $user_id = wpmu_create_user($result['email'], $random_password, $result['email']);// already sent an email to admin in this function.
@@ -71,7 +80,8 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\RdOauth\\Register')) {
                         $output['form_error_msg'] = \OKVOauth\App\Libraries\ErrorsCollection::getErrorMessage('unableregister');
                     }
                 }// endif multisite.
-            }
+                unset($errors);
+            }// endif;
 
             unset($result, $RundizOauth);
 
@@ -90,7 +100,7 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\RdOauth\\Register')) {
             });
 
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            if (isset($_REQUEST['rdoauth_result']) && 'success' === $_REQUEST['rdoauth_result']) {
+            if (!isset($output['form_error_msg']) && isset($_REQUEST['rdoauth_result']) && 'success' === $_REQUEST['rdoauth_result']) {
                 /* translators: %1$s: Open link, %2$s: Close link */
                 $output['form_success_msg'] = sprintf(__('Registration completed. You can now %1$slogin%2$s using selected OAuth provider.', 'okv-oauth'), '<a href="' . wp_login_url() . '">', '</a>');
             }
@@ -115,6 +125,41 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\RdOauth\\Register')) {
 
             wp_enqueue_style('okv-oauth-login-css');
         }// registerScripts
+
+
+        /**
+         * Run WordPress core registration validation hooks to let other plugins restrict the registration.
+         * 
+         * On single site, this will be call `register_post` action and `registration_errors` filter.  
+         * On multisite, this will be call `wpmu_validate_user_signup()` function (that also call `wpmu_validate_user_signup` filter).
+         * 
+         * @since 1.7.9
+         * @param string $email The email that will be use as username and email.
+         * @return \WP_Error Return `\WP_Error` object. Use `get_error_code()` to check that it is not empty string for errors.
+         */
+        protected function validateRegistration($email)
+        {
+            if (is_multisite()) {
+                $result = wpmu_validate_user_signup($email, $email);
+                $errors = (isset($result['errors']) && is_wp_error($result['errors']) ? $result['errors'] : new \WP_Error());
+                unset($result);
+                // this plugin use email as username, ignore username format errors from multisite validation.
+                // the email and username duplication were already checked in OAuth provider class.
+                $errors->remove('user_name');
+                return $errors;
+            }
+
+            $sanitized_user_login = sanitize_user($email);
+            $errors = new \WP_Error();
+            do_action('register_post', $sanitized_user_login, $email, $errors);
+            $errors = apply_filters('registration_errors', $errors, $sanitized_user_login, $email);
+            unset($sanitized_user_login);
+
+            if (!is_wp_error($errors)) {
+                $errors = new \WP_Error();
+            }
+            return $errors;
+        }// validateRegistration
 
 
     }// Register

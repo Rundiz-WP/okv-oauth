@@ -435,7 +435,7 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\HookLoginPage')) {
         {
             $this->init();
 
-            if (true === $this->useOauth) {
+            if (true === $this->useOauth && $this->isRegistrationAllowed()) {
                 global $okv_oauth_options;
                 $active_signup = get_site_option('registration', 'none');// 'all', 'none', 'blog', or 'user'
 

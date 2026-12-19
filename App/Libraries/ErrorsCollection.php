@@ -56,6 +56,8 @@ if (!class_exists('\\OKVOauth\\App\\Libraries\\ErrorsCollection')) {
                     return __('The original login process has been disabled, please use OAuth only.', 'okv-oauth');
                 case 'originalregisterdisabled':
                     return __('The original registration process has been disabled, please use OAuth only.', 'okv-oauth');
+                case 'registrationdisabled':
+                    return __('User registration is currently not allowed.', 'okv-oauth');
                 case 'tryagain':
                     return __('Sorry, please try again.', 'okv-oauth');
                 case 'unableregister':

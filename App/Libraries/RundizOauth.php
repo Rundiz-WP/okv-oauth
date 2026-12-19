@@ -96,6 +96,26 @@ if (!class_exists('\\OKVOauth\\App\\Libraries\\RundizOauth')) {
 
 
         /**
+         * Check that the site allows new user registration.
+         * 
+         * On single site, check `users_can_register` option.  
+         * On multisite, check network registration setting (with `wpmu_active_signup` filter) that allows user sign up (`all` or `user`).
+         * 
+         * @since 1.7.9
+         * @return bool Return `true` if registration is allowed, `false` if not.
+         */
+        public function isRegistrationAllowed()
+        {
+            if (is_multisite()) {
+                $active_signup = apply_filters('wpmu_active_signup', get_site_option('registration', 'none'));// 'all', 'none', 'blog', or 'user'
+                return in_array($active_signup, ['all', 'user'], true);
+            }
+
+            return (bool) get_option('users_can_register');
+        }// isRegistrationAllowed
+
+
+        /**
          * Redirect the logged in user and exit the program.
          * 
          * These code copy from wp-login.php file.

@@ -39,7 +39,6 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\RdOauth\\Start')) {
                 // if login method is using wp only.
                 exit;
             }
-            unset($RundizOauth);
 
             global $okv_oauth_options;
 
@@ -47,6 +46,14 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\RdOauth\\Start')) {
             $providerKey = (isset($_GET['rdoauth']) && is_string($_GET['rdoauth']) ? sanitize_text_field(wp_unslash($_GET['rdoauth'])) : '');
             $flow = (isset($_GET['rdoauth_flow']) && is_string($_GET['rdoauth_flow']) ? sanitize_text_field(wp_unslash($_GET['rdoauth_flow'])) : 'login');
             // phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+            if ('register' === $flow && !$RundizOauth->isRegistrationAllowed()) {
+                // if the site does not allow new user registration. go to register page that will be display the error message.
+                unset($RundizOauth);
+                wp_safe_redirect(home_url('rd-oauth?rdoauth_subpage=register'));
+                exit;
+            }
+            unset($RundizOauth);
 
             if ('' !== $providerKey && is_array($okv_oauth_options)) {
                 $OAuthProviders = new \OKVOauth\App\Libraries\OAuthProviders();
