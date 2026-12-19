@@ -1,6 +1,6 @@
 {
     "name": "okv-oauth",
-    "version": "1.7.8",
+    "version": "1.7.9dev-20261219",
     "main": "index.js",
     "author": "Vee W.",
     "license": "MIT",
@@ -20,7 +20,7 @@
     "scripts": {
         "build": "wpdev build",
         "buildBlocks": "wp-scripts build --webpack-src-dir=\"./blocks-src\" --output-path=\"./blocks\"",
-        "langJson": "wp i18n make-json App/languages/okv-oauth-th.po --no-purge --pretty-print",
+        "langJson": "wp i18n make-json App/languages/okv-oauth-th.po --pretty-print",
         "langPot": "wp i18n make-pot . --exclude=\"assets/vendor,blocks-src,App/languages,node_modules,node_tasks,*.css,*.svg,*.eot,*.woff,*.woff2,*.ttf,*.html,*.txt,*.pot\"",
         "pack": "wpdev pack --packtype=dev prod",
         "watch": "wpdev watch",

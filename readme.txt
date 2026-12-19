@@ -1,29 +1,29 @@
 === Rundiz OAuth ===
 Contributors: okvee
+Donate link: https://rundiz.com/?p=1175
 Tags: oauth, google, social login, social connect
 Tested up to: 7.2
 Requires at least: 5.0
 Requires PHP: 5.4
-Stable tag: 1.7.8
+Stable tag: 1.7.9dev-20261219
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
 Use OAuth such as Google, LINE to login and register.
 
 == Description ==
-Use Oauth such as Google and LINE account to login, register member in WordPress website.
+Let users sign in and register on your WordPress site with their **Google** or **LINE** accounts.
 
-Both Google and LINE already have "Multi factor" or "2 factor" authentication.  
-So, instead of implementing the 2FA (2 factor authentication) into your WordPress and add those keys into your user's authenticator app on smart phone (which may already have a lot of them). Just use OAuth system!
+Instead of asking users to manage yet another password or 2FA authenticator key, Rundiz OAuth lets them rely on the account security they already use with Google or LINE. It protects every OAuth flow with single-use, browser-bound `state` tokens and PKCE (`S256`).
 
-It is very easy and much secure for your users on your WordPress website. (Depends on your user security settings on those providers).  
-Since v 1.0 your users can register using OAuth in one click from your website and one click to allow/continue on OAuth provider website.
+**Key features:**
+* **One-click login & registration** via Google and LINE OAuth.
+* **Flexible login modes:** Use WordPress default only, WordPress + OAuth side by side, or **OAuth only** (disables standard login, registration, and password reset).
+* **Custom session duration:** Adjust login expiration for remembered sessions and OAuth-only logins.
+* **Verified email changes:** Users can change their email via OAuth from their profile (and WooCommerce account page).
+* **Built for WordPress:** Supports Multisite, includes a Login Links widget & block, and allows custom result page templates in your theme.
 
-You can also change login expiration of users who is using remember login.  
-You can set how your user login use OAuth with normal login form, or OAuth only, or disable OAuth login from Rundiz OAuth settings page.
-
-This project is maintain by <a href="https://rundiz.com" target="author_site">Rundiz.com</a>. Feel free to rate and comments.  
-Please <a href="https://rundiz.com/en/donate" target="donate">donate</a> to support the developer.
+Maintained by <a href="https://rundiz.com" target="author_site">Rundiz.com</a>. Feel free to leave a rating or comment, or <a href="https://rundiz.com/?p=1175" target="donate">donate</a> to support development.
 
 Tested up to PHP 8.6.
 
@@ -50,13 +50,19 @@ Yes, this is new feature since 1.3.3. However, please enter your settings in **O
 == Screenshots ==
 1. Administrator settings
 2. Admin settings/Google
-3. Admin settings/Facebook
-4. Register use WordPress and OAuth
-5. Register use OAuth only
-6. Login use WordPress and OAuth
-7. Login use OAuth only
+3. Register use WordPress and OAuth
+4. Register use OAuth only
+5. Login use WordPress and OAuth
+6. Login use OAuth only
 
 == Changelog ==
+= 1.7.9 =
+202x-xx-xx
+
+* Harden OAuth state validation and add PKCE support.
+* Dropped support for Facebook OAuth completely.
+* Enforce WordPress registration policy for OAuth.
+
 = 1.7.8 =
 2026-11-27
 
