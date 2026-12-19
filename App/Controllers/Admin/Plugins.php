@@ -76,7 +76,7 @@ if (!class_exists('\\OKVOauth\App\Controllers\Admin\\Plugins')) {
          * 
          * @link https://developer.wordpress.org/reference/hooks/plugin_row_meta/ Reference.
          * @staticvar string $plugin The plugin file name.
-         * @param array $plugin_meta An array of the plugin’s metadata, including the version, author, author URI, and plugin URI.
+         * @param array $plugin_meta An array of the pluginï¿½s metadata, including the version, author, author URI, and plugin URI.
          * @param string $plugin_file Path to the plugin file relative to the plugins directory.
          * @param array $plugin_data An array of plugin data.
          * @param string $status Status filter currently applied to the plugin list. Possible values are: `'all'`, `'active'`, `'inactive'`, `'recently_activated'`, `'upgrade'`, `'mustuse'`, `'dropins'`, `'search'`, `'paused'`, `'auto-update-enabled'`, `'auto-update-disabled'`.
@@ -105,7 +105,7 @@ if (!class_exists('\\OKVOauth\App\Controllers\Admin\\Plugins')) {
                 }
                 unset($configValues);
 
-                $after_link[] = '<a href="https://rundiz.com/en/donate/" target="donate">' . esc_html__('Donate', 'okv-oauth') . '</a>';
+                $after_link[] = '<a href="https://rundiz.com/?p=1175" target="donate">' . esc_html__('Donate', 'okv-oauth') . '</a>';
                 //$after_link[] = '<a href="#" onclick="return false;">Document</a>';
                 $plugin_meta = array_merge($plugin_meta, $after_link);
                 unset($after_link);
