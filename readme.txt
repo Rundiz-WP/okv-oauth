@@ -5,7 +5,7 @@ Tags: oauth, google, social login, social connect
 Tested up to: 7.2
 Requires at least: 5.0
 Requires PHP: 5.4
-Stable tag: 1.7.9dev-20261219
+Stable tag: 1.7.9
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -57,7 +57,7 @@ Yes, this is new feature since 1.3.3. However, please enter your settings in **O
 
 == Changelog ==
 = 1.7.9 =
-202x-xx-xx
+2026-12-19
 
 * Harden OAuth state validation and add PKCE support.
 * Dropped support for Facebook OAuth completely.
