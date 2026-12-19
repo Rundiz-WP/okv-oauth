@@ -107,6 +107,7 @@ if (!class_exists('\\OKVOauth\\App\\Libraries\\RundizOauth')) {
         public function isRegistrationAllowed()
         {
             if (is_multisite()) {
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
                 $active_signup = apply_filters('wpmu_active_signup', get_site_option('registration', 'none'));// 'all', 'none', 'blog', or 'user'
                 return in_array($active_signup, ['all', 'user'], true);
             }

@@ -151,8 +151,8 @@ if (!class_exists('\\OKVOauth\\App\\Controllers\\Front\\RdOauth\\Register')) {
 
             $sanitized_user_login = sanitize_user($email);
             $errors = new \WP_Error();
-            do_action('register_post', $sanitized_user_login, $email, $errors);
-            $errors = apply_filters('registration_errors', $errors, $sanitized_user_login, $email);
+            do_action('register_post', $sanitized_user_login, $email, $errors);// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+            $errors = apply_filters('registration_errors', $errors, $sanitized_user_login, $email);// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
             unset($sanitized_user_login);
 
             if (!is_wp_error($errors)) {
