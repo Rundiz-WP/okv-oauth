@@ -8,7 +8,6 @@
 namespace OKVOauth\Tests\App\Libraries;
 
 
-use OKVOauth\App\Libraries\MyOauth\Facebook;
 use OKVOauth\App\Libraries\MyOauth\Google;
 use OKVOauth\App\Libraries\MyOauth\Line;
 use OKVOauth\App\Libraries\OAuthState;
@@ -158,9 +157,6 @@ class OAuthStateTest extends TestCase
                 'linenaver_channel_id' => 'test-line-id',
                 'linenaver_channel_secret' => 'test-line-secret',
                 'linenaver_auth_param_other' => '&code_challenge=evil&code_challenge_method=plain&state=evil',
-                'facebook_login_enable' => '1',
-                'facebook_app_id' => 'test-fb-id',
-                'facebook_app_secret' => 'test-fb-secret',
             ],
             false
         );
@@ -168,7 +164,6 @@ class OAuthStateTest extends TestCase
         $providers = [
             'google' => [new Google(), wp_create_nonce('google-login')],
             'linenaver' => [new Line(), wp_create_nonce('linenaver-login')],
-            'facebook' => [new Facebook(), wp_create_nonce('facebook-login')],
         ];
 
         foreach ($providers as $providerKey => $item) {
@@ -199,7 +194,6 @@ class OAuthStateTest extends TestCase
         $providers = [
             'google' => [new Google(), wp_create_nonce('google-login')],
             'linenaver' => [new Line(), wp_create_nonce('linenaver-login')],
-            'facebook' => [new Facebook(), wp_create_nonce('facebook-login')],
         ];
 
         foreach ($providers as $item) {

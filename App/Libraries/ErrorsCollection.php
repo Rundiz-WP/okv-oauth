@@ -50,8 +50,6 @@ if (!class_exists('\\OKVOauth\\App\\Libraries\\ErrorsCollection')) {
                     return __('Invalid OAuth settings, please contact administrator to verify OAuth settings. Error code: %s.', 'okv-oauth');
                 case 'invalidtoken':
                     return __('The token has been expired or invalid, please try again.', 'okv-oauth');
-                case 'missingrequiredscope':
-                    return __('No required scope. Please allow us to access an email, public profile to use with WordPress user system.', 'okv-oauth');
                 case 'originalforgotpwdisabled':
                     return __('The original forgot password process has been disabled, please use OAuth only.', 'okv-oauth');
                 case 'originallogindisabled':

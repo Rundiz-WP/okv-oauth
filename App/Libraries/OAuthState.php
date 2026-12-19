@@ -96,7 +96,7 @@ if (!class_exists('\\OKVOauth\\App\\Libraries\\OAuthState')) {
         /**
          * Create and persist a new browser-bound OAuth state and PKCE verifier/challenge pair.
          *
-         * @param string $provider OAuth provider key (e.g. 'google', 'linenaver', 'facebook').
+         * @param string $provider OAuth provider key (e.g. 'google', 'linenaver').
          * @param string $redirectUri Exact callback redirect URI for this flow.
          * @return array Associative array containing `state`, `code_verifier`, `code_challenge`, and `code_challenge_method`.
          */
@@ -190,7 +190,6 @@ if (!class_exists('\\OKVOauth\\App\\Libraries\\OAuthState')) {
             return [
                 'accounts.google.com',
                 'access.line.me',
-                'www.facebook.com',
             ];
         }// getAllowedRedirectHosts
 
@@ -291,7 +290,7 @@ if (!class_exists('\\OKVOauth\\App\\Libraries\\OAuthState')) {
          * Verify an OAuth callback state against the browser cookie and transient, then delete it (single-use).
          *
          * @param string $returnedState The `state` query parameter returned by the OAuth provider.
-         * @param string $provider Expected OAuth provider key (e.g. 'google', 'linenaver', 'facebook').
+         * @param string $provider Expected OAuth provider key (e.g. 'google', 'linenaver').
          * @param string $expectedRedirectUri Expected callback redirect URI for this flow.
          * @return array|false Return the stored payload (including `code_verifier`) on success, or `false` on failure.
          */

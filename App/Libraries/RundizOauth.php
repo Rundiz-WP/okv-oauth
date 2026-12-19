@@ -74,16 +74,6 @@ if (!class_exists('\\OKVOauth\\App\\Libraries\\RundizOauth')) {
                         $oauthProviders[] = 'google';
                     }
                     if (
-                        array_key_exists('facebook_login_enable', $okv_oauth_options) &&
-                        array_key_exists('facebook_app_id', $okv_oauth_options) &&
-                        array_key_exists('facebook_app_secret', $okv_oauth_options) &&
-                        '1' === strval($okv_oauth_options['facebook_login_enable']) &&
-                        !empty($okv_oauth_options['facebook_app_id']) &&
-                        !empty($okv_oauth_options['facebook_app_secret'])
-                    ) {
-                        $oauthProviders[] = 'facebook';
-                    }
-                    if (
                         array_key_exists('linenaver_login_enable', $okv_oauth_options) &&
                         array_key_exists('linenaver_channel_id', $okv_oauth_options) &&
                         array_key_exists('linenaver_channel_secret', $okv_oauth_options) &&

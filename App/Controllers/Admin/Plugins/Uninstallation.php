@@ -92,6 +92,9 @@ if (!class_exists('\\OKVOauth\App\Controllers\Admin\Plugins\\Uninstallation')) {
             delete_option('widget_rdoauth_loginlinks_widget');
             // delete widget on current version.
             delete_option('widget_okv_oauth_loginlinks_widget');
+            // delete transients.
+            delete_transient('okv_oauth_error');
+            delete_transient(Upgrader::PLUGIN_UPDATED_TRANSIENT_NAME);
         }// uninstallDeleteOption
 
 

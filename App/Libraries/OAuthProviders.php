@@ -23,7 +23,6 @@ if (!class_exists('\\OKVOauth\\App\\Libraries\\OAuthProviders')) {
          */
         protected $providers = [
             'google' => 'Google',
-            'facebook' => 'Facebook',
             'linenaver' => 'Line',
         ];
 

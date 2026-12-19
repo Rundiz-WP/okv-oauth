@@ -64,54 +64,6 @@ $okv_oauth_google_login_help_msg = sprintf(
 unset($okv_oauth_google_project_url);
 
 
-// generate facebook login help message.
-$okv_oauth_facebook_login_help_msg = sprintf(
-    /* translators: %1$s: Open link, %2$s: Close link */
-    __('Please visit %1$sFacebook for developers%2$s and add or open your app.', 'okv-oauth'),
-    '<a href="https://developers.facebook.com/apps" target="fb_fordev">',
-    '</a>'
-) . "\n" .
-'<ul class="rd-settings-ul">' . "\n" .
-    '<li>' . __('Click +Add a New App, enter the Display Name and click on Create App ID.', 'okv-oauth') . '</li>' .
-    '<li>' .
-        sprintf(
-            /* translators: %1$s: Open strong tag, %2$s: Close strong tag. */
-            __('From Add a product section, click Set Up on %1$sFacebook Login%2$s.', 'okv-oauth'), 
-            '<strong>', 
-            '</strong>'
-        ) .
-    '</li>' . "\n" .
-    '<li>' .
-        __('Enable or select Yes for Client OAuth Login, Web OAuth Login, Use Strict Mode for Redirect URIs.', 'okv-oauth') .
-    '</li>' . "\n" .
-    '<li>' .
-        sprintf(
-            /* translators: %s: URLs. */
-            __('Valid OAuth redirect URIs: enter %s', 'okv-oauth'), 
-            '<strong>' . home_url('rd-oauth?rdoauth=facebook') . '</strong><br>' .
-            '<strong>' . home_url('rd-oauth?rdoauth_subpage=register&rdoauth=facebook') . '</strong><br>' .
-            '<strong>' . admin_url('profile.php') . '?rdoauth=facebook</strong><br>' .
-            '<strong>' . admin_url('user/profile.php') . '?rdoauth=facebook</strong>'
-        ) .
-        '<br>' .
-        __('You may insert one more copy by include both http and https.', 'okv-oauth') .
-    '</li>' . "\n" .
-    '<li>' .
-        sprintf(
-            /* translators: %s: URL. */
-            __('Deauthorize Callback URL: enter %s', 'okv-oauth'), 
-            '<strong>' . (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . (isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) : '') . '</strong>'
-        ) .
-    '</li>' . "\n" .
-    '<li>' . __('Click on Save Changes', 'okv-oauth') . '</li>' . "\n" .
-    '<li>' . __('Go to Settings &gt; Basic', 'okv-oauth') . '</li>' . "\n" .
-    '<li>' . __('Use App ID and App Secret generated from there.', 'okv-oauth') . '</li>' . "\n" .
-    '<li>' . __('You may setup your app info here such as name, icon.', 'okv-oauth') . '</li>' . "\n" .
-    '<li>' . __('To make your app ready for public use, please go to App Review menu and change the option there.', 'okv-oauth') . '</li>' . "\n" .
-'</ul>' . "\n" .
-'<p class="rd-settings-notice rd-settings-notice-warning">' . __('Please note that Facebook API is no longer supported by the plugin author.', 'okv-oauth') . '</p>';
-
-
 $okv_oauth_linenaver_login_help_msg = sprintf(
     /* translators: %1$s: Open link, %2$s Close link. */
     __('Please visit %1$sLINE developers console%2$s and create or open your channel.', 'okv-oauth'), 
@@ -188,7 +140,6 @@ unset($okv_oauth_design_pages_textcontent);
 
 
 $okv_oauth_GoogleOAuth = new OKVOauth\App\Libraries\MyOauth\Google();
-$okv_oauth_FacebookOAuth = new OKVOauth\App\Libraries\MyOauth\Facebook();
 $okv_oauth_LINEOauth = new \OKVOauth\App\Libraries\MyOauth\Line();
 
 return [
@@ -297,46 +248,6 @@ return [
                 ],
             ],
         ], // end google login settings tab.
-        [
-            'icon' => $okv_oauth_FacebookOAuth->getIconClasses(),
-            'title' => $okv_oauth_FacebookOAuth->getProviderName(),
-            'fields' => [
-                [
-                    'options' => [
-                        [
-                            'default' => '',
-                            'id' => 'facebook_login_enable',
-                            'title' => sprintf(
-                                /* translators: %1$s OAuth provider name. */
-                                __('Enable login with %1$s', 'okv-oauth'),
-                                $okv_oauth_FacebookOAuth->getProviderName()
-                            ),
-                            'value' => '1',
-                        ],
-                    ],
-                    'title' => __('Enable', 'okv-oauth'),
-                    'type' => 'checkbox',
-                ],
-                [
-                    'default' => '',
-                    'id' => 'facebook_app_id',
-                    'input_attributes' => ['autocomplete' => 'off'],
-                    'title' => __('App ID', 'okv-oauth'),
-                    'type' => 'text',
-                ],
-                [
-                    'default' => '',
-                    'id' => 'facebook_app_secret',
-                    'input_attributes' => ['autocomplete' => 'off'],
-                    'title' => __('App secret', 'okv-oauth'),
-                    'type' => 'text',
-                ],
-                [
-                    'content' => $okv_oauth_facebook_login_help_msg,
-                    'type' => 'html_full',
-                ],
-            ],
-        ], // end facebook login settings tab.
         [
             'icon' => $okv_oauth_LINEOauth->getIconClasses(),
             'title' => $okv_oauth_LINEOauth->getProviderName(),
